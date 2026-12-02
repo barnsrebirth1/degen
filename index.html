@@ -68,7 +68,7 @@ main { min-width: 0; }
 .tagline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 400 12px "DM Mono"; letter-spacing: .1em; text-transform: uppercase; }
 .tagline .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grn); border: 1.5px solid var(--ink); }
 .tagline .pillo { border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; background: var(--acc); color: #0b0c0b; box-shadow: var(--sh2); }
-h1 { margin: 14px 0 0; font: 900 clamp(44px, 6.4vw, 84px)/.9 Inter; letter-spacing: -.05em; text-transform: uppercase; }
+h1 { margin: 14px 0 0; font: 900 clamp(40px, 5.6vw, 76px)/.92 Inter; letter-spacing: -.05em; text-transform: uppercase; }
 h1 .hl { display: inline-block; background: var(--acc); color: #0b0c0b; border: 3px solid var(--ink); box-shadow: var(--sh); padding: 0 .12em; transform: rotate(-1.5deg); margin-top: 6px; }
 .sub { margin: 18px 0 0; color: var(--mu); font-size: 17px; max-width: 48ch; }
 .sub b { color: var(--tx); }
@@ -264,6 +264,69 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
   #chartWrap iframe { height: 380px; }
   .sh h2 { white-space: normal; }
 }
+
+/* tools, safety, academy, glossary */
+.statrow { grid-template-columns: repeat(4, 1fr); }
+.mkt { display: flex; gap: 14px; font: 400 12px "DM Mono"; color: var(--mu); margin-right: 6px; white-space: nowrap; }
+.mkt b { color: var(--tx); }
+#qRes { position: absolute; left: 0; right: 0; top: 46px; z-index: 40; background: var(--p1); border: 2px solid var(--ink); border-radius: 10px; box-shadow: var(--sh); display: none; overflow: hidden; }
+#qRes.on { display: block; }
+#qRes button { display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; border-bottom: 1px solid var(--soft); background: none; color: var(--tx); font-size: 13px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#qRes button:hover { background: var(--p2); }
+#qRes button span { font: 400 10px "DM Mono"; letter-spacing: .08em; text-transform: uppercase; color: var(--mu); margin-right: 8px; }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.tcard { position: relative; text-align: left; padding: 12px 12px 12px 36px; border: 2px solid var(--ink); border-radius: 10px; background: var(--p1); color: var(--tx); box-shadow: var(--sh2); cursor: pointer; }
+.dark .tcard { border-color: #000; }
+.tcard i { position: absolute; left: 12px; top: 15px; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--ink); }
+.tcard b { display: block; font-size: 14px; }
+.tcard span { display: block; font-size: 12px; color: var(--mu); margin-top: 2px; }
+.tcard.on { background: var(--ink); color: #fff; } .tcard.on span { color: #c9cfc9; }
+.dark .tcard.on { background: var(--acc); color: #0b0c0b; } .dark .tcard.on span { color: #2b3a12; }
+.tpanel { padding: 18px; }
+.tpanel .th { margin-bottom: 14px; }
+.tpanel .th h3 { margin: 8px 0 2px; font: 900 24px Inter; text-transform: uppercase; letter-spacing: -.02em; }
+.tpanel .th p { margin: 0; color: var(--mu); }
+.ttag { display: inline-block; font: 400 11px "DM Mono"; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border: 2px solid var(--ink); border-radius: 6px; color: #0b0c0b; }
+.tbody { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.tin { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tin > * { min-width: 0; } .tin .wide { grid-column: 1 / -1; }
+.tin input { width: 100%; min-width: 0; box-sizing: border-box; }
+.tin .qk { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.ll { display: grid; gap: 8px; }
+.tout #tOut { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.kr { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 2px solid var(--soft); align-items: baseline; }
+.kr span { color: var(--mu); font-size: 13px; } .kr b { font: 700 15px "DM Mono"; text-align: right; }
+.kr.main { background: var(--acc); color: #0b0c0b; border-bottom: 2px solid var(--ink); } .kr.main span { color: #26330f; } .kr.main b { font: 900 26px Inter; }
+.kv { padding: 10px 14px; font-size: 14px; font-weight: 600; }
+.kv.ok { background: #b9f5cf; color: #0b3a1d; } .kv.warn { background: #ffe08a; color: #4a3500; } .kv.bad { background: #ffb3b5; color: #5b0d0f; } .kv.info { background: var(--p2); color: var(--tx); font-weight: 400; }
+.tx { margin-top: 12px; padding: 12px 14px; border: 2px dashed var(--line); border-radius: 10px; font-size: 14px; } .tx p { margin: 4px 0 0; color: var(--mu); }
+.sl { display: grid; gap: 6px; margin-top: 10px; }
+.si { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; padding: 8px 10px; border: 2px solid var(--soft); border-radius: 8px; background: var(--p1); }
+.si i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 900 13px Inter; font-style: normal; border: 2px solid var(--ink); color: #0b0c0b; background: #d5dbd6; }
+.si.ok i { background: #b9f5cf; } .si.warn i { background: #ffe08a; } .si.bad i { background: #ff8a8f; }
+.si b { font-size: 14px; } .si p { margin: 2px 0 0; font-size: 13px; color: var(--mu); }
+.si em { font: 700 13px "DM Mono"; font-style: normal; white-space: nowrap; padding-top: 2px; }
+.si.bad em { color: var(--red, #c1121f); }
+.lprog { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font: 400 12px "DM Mono"; color: var(--mu); }
+.lprog div { flex: 1; max-width: 320px; height: 10px; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--p1); }
+.lprog i { display: block; height: 100%; background: var(--acc); width: 0; transition: width .4s; }
+.lgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.lcard { text-align: left; padding: 14px; min-height: 120px; display: flex; flex-direction: column; gap: 6px; border: 2px solid var(--ink); border-radius: 10px; background: var(--p1); color: var(--tx); box-shadow: var(--sh2); cursor: pointer; }
+.dark .lcard { border-color: #000; }
+.lcard .n { font: 900 26px Inter; color: var(--mu); } .lcard b { font-size: 16px; flex: 1; } .lcard .m { font: 400 11px "DM Mono"; letter-spacing: .08em; text-transform: uppercase; color: var(--mu); }
+.lcard.done { background: #e9ffd0; color: #0b0c0b; } .lcard.done .m { color: #2f6b12; } .dark .lcard.done { background: #253516; color: #eef3ee; } .dark .lcard.done .m { color: #b6ff3b; }
+#lesBody h3 { margin: 6px 0 12px; } #lesBody > p { font-size: 16px; line-height: 1.55; margin: 0 0 12px; }
+.quiz { margin-top: 18px; padding: 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--p2); display: grid; gap: 8px; }
+.quiz > b { font-size: 16px; margin: 4px 0 4px; }
+.qo { text-align: left; padding: 11px 14px; border: 2px solid var(--ink); border-radius: 8px; background: var(--p1); color: var(--tx); font-size: 15px; cursor: pointer; }
+.qo:hover:not(:disabled) { background: #f4ffe4; } .dark .qo:hover:not(:disabled) { background: #253516; }
+.qo.right { background: #b9f5cf; color: #0b0c0b; } .qo.wrong { background: #ffb3b5; color: #0b0c0b; }
+.qr { font-size: 14px; } .qr.ok { color: #1c7a3a; font-weight: 600; } .qr.bad { color: #b3121c; font-weight: 600; } .dark .qr.ok { color: #8ef0ad; } .dark .qr.bad { color: #ff8a8f; }
+.glist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.gw { padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; background: var(--p1); } .gw b { font-size: 15px; } .gw p { margin: 3px 0 0; font-size: 13px; color: var(--mu); }
+@media (max-width: 1180px) { .lgrid { grid-template-columns: repeat(2, 1fr); } .glist { grid-template-columns: repeat(2, 1fr); } .mkt span + span { display: none; } }
+@media (max-width: 760px) { .tbody { grid-template-columns: 1fr; } .glist { grid-template-columns: 1fr; } .mkt { display: none; } .statrow { grid-template-columns: repeat(2, 1fr); } .statrow div:nth-child(2) { border-right: 0; } .statrow div:nth-child(-n+2) { border-bottom: 2px solid var(--line); } .tgrid { grid-template-columns: 1fr 1fr; } .tcard span { display: none; } }
+@media (max-width: 420px) { .tin { grid-template-columns: 1fr; } .lgrid { grid-template-columns: 1fr; } .lcard { min-height: 0; } }
 </style>
 </head>
 <body>
@@ -288,17 +351,20 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
 <div class="app">
 <aside class="side" id="side">
   <a class="logo" href="#top"><img src="assets/icon-64.png" alt="">DEGENKIT</a>
-  <div class="sbox"><svg width="15" height="15"><use href="#i-search"/></svg><input id="q" placeholder="Search everything" autocomplete="off"><span class="k"><kbd>⌘</kbd><kbd>K</kbd></span></div>
+  <div class="sbox"><svg width="15" height="15"><use href="#i-search"/></svg><input id="q" placeholder="Search tools, lessons, words" autocomplete="off"><span class="k"><kbd>⌘</kbd><kbd>K</kbd></span><div id="qRes"></div></div>
   <div class="nav">
     <a href="#top" class="on" data-nav><span class="ico" style="background:var(--p1)"><svg><use href="#i-home"/></svg></span>Home</a>
-    <a href="#top" data-nav data-focus="ca"><span class="ico" style="background:#ffc93c"><svg><use href="#i-search"/></svg></span>Coin lookup</a>
+    <a href="#top" data-nav data-focus="ca"><span class="ico" style="background:#ffc93c"><svg><use href="#i-flag"/></svg></span>Safety Check</a>
     <a href="#trendBox" data-nav><span class="ico" style="background:#b9f5cf"><svg><use href="#i-trend"/></svg></span>Trending</a>
   </div>
-  <div class="navh">Studio</div>
-  <div class="nav" id="navTools"></div>
+  <div class="navh">Tools</div>
+  <div class="nav" id="navTc"></div>
+  <div class="navh">Learn</div>
+  <div class="nav"><a href="#learn" data-nav><span class="ico" style="background:#b6ff3b"><svg><use href="#i-card"/></svg></span>Academy<span class="ct" id="navLes"></span></a><a href="#words" data-nav><span class="ico" style="background:#ffd6d6"><svg><use href="#i-search"/></svg></span>Glossary</a></div>
   <div class="navh">Starter pack</div>
   <div class="nav" id="navCats"></div>
-  <div class="nav"><a href="#new" data-nav><span class="ico" style="background:#ffd6d6"><svg><use href="#i-flag"/></svg></span>New here?</a></div>
+  <div class="navh">Studio</div>
+  <div class="nav" id="navTools"></div>
   <div class="sidefoot">
     <button class="bbtn acc wide" id="caPill">CA · <span id="caPillTxt">Soon</span></button>
     <a class="bbtn wide" id="xLink" href="#" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-x"/></svg>Follow on X</a>
@@ -310,23 +376,23 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
     <button class="bbtn sq menu" id="menuBtn" aria-label="Menu"><svg width="18" height="18"><use href="#i-menu"/></svg></button>
     <a class="mlogo" href="#top"><img src="assets/icon-64.png" alt="">DEGENKIT</a>
     <div class="hk"><b>Dashboard</b><kbd>⌘</kbd><kbd>K</kbd> search <span style="width:10px"></span><kbd>⌘</kbd><kbd>V</kbd> paste a CA or image</div>
-    <div class="rt"><span class="badge"><i></i>LOCAL</span><button class="bbtn sq" id="themeBtn" aria-label="Dark mode"><svg width="16" height="16"><use href="#i-moon"/></svg></button></div>
+    <div class="rt"><span class="mkt" id="mkt"></span><span class="badge"><i></i>LOCAL</span><button class="bbtn sq" id="themeBtn" aria-label="Dark mode"><svg width="16" height="16"><use href="#i-moon"/></svg></button></div>
   </div>
   <div class="wrap">
     <div class="hero">
       <div>
         <div class="tagline"><span class="dot"></span>DegenKit · runs in your browser <span class="pillo">$DEGENKIT</span></div>
-        <h1>Paste a CA.<br><span class="hl">Get the kit.</span></h1>
-        <p class="sub">Memes, PFPs, deep fries, banners and coin cards, <b>loaded with any coin's logo and ticker</b> in seconds. Nothing leaves your device.</p>
+        <h1>Paste a CA.<br><span class="hl">Know before<br>you buy.</span></h1>
+        <p class="sub">A <b>plain-English Safety Check</b> on any Solana coin, built-in trading tools, and a free Academy for anyone new to the trenches. Plus a meme studio for when you're in.</p>
         <div class="dropcard" id="dropCard">
           <span class="corner">UNIVERSAL PASTE</span>
           <h3>Paste anything</h3>
-          <p>A CA loads the coin. An image goes straight to the studio.</p>
+          <p>A CA runs the Safety Check. An image goes straight to the meme studio.</p>
           <div class="types"><span>SOLANA CA</span><span>PNG</span><span>JPG</span><span>GIF</span><span>WEBP</span></div>
-          <form class="caform" id="caForm"><input id="caIn" placeholder="Paste any Solana CA…" autocomplete="off" spellcheck="false"><button class="bbtn ink" type="submit">Load coin</button></form>
+          <form class="caform" id="caForm"><input id="caIn" placeholder="Paste any Solana CA…" autocomplete="off" spellcheck="false"><button class="bbtn ink" type="submit">Check coin</button></form>
           <div class="droprow"><label class="bbtn sm" style="cursor:pointer"><svg width="14" height="14"><use href="#i-plus"/></svg>Choose image<input type="file" id="file2" accept="image/*" hidden></label><button class="bbtn sm" type="button" id="pasteBtn"><svg width="14" height="14"><use href="#i-paste"/></svg>Paste <kbd>⌘</kbd><kbd>V</kbd></button><span class="safe"><i></i>NOTHING LEAVES THIS DEVICE</span></div>
         </div>
-        <div class="statrow"><div><span>Tools</span><b>6</b></div><div><span>Essentials</span><b id="statEss">35</b></div><div><span>Uploads</span><b>0</b></div></div>
+        <div class="statrow"><div><span>Built-in tools</span><b id="statTools">17</b></div><div><span>Lessons</span><b id="statLes">8</b></div><div><span>Trench words</span><b id="statWords">58</b></div><div><span>Essentials</span><b id="statEss">35</b></div></div>
         <div class="trust"><span>🔒 No wallet connect, ever</span><span>⌂ Runs on your device</span><span>&lt;/&gt; Open source on GitHub</span><span>✓ No sign-up</span></div>
         <div id="coin" class="panel">
           <div class="coinhead"><img id="cImg" alt=""><div><h2 id="cName">—</h2><div class="mono" style="color:var(--mu);font-size:12px;word-break:break-all" id="cCa"></div></div>
@@ -340,8 +406,40 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
       <div class="panel trend" id="trendBox"><h3><span class="tt"><button class="tsw on" data-feed="trend">Trending</button><button class="tsw" data-feed="new">New</button></span><span id="trUpd">LIVE</span></h3><div id="trend"><div class="note">Loading…</div></div></div>
     </div>
 
+    <section id="tools">
+      <div class="sh"><h2>Tools</h2><span class="ln"></span><span class="kick">Built in. No links out.</span></div>
+      <p class="lead">Every tool explains what the numbers mean. Load a coin and its market cap fills in.</p>
+      <div class="chips" id="tchips"></div>
+      <div class="tgrid" id="tgrid"></div>
+      <div class="panel tpanel" id="tPanel">
+        <div class="th"><span class="ttag" id="tTag"></span><h3 id="tName"></h3><p id="tDesc"></p></div>
+        <div class="tbody"><div class="tin" id="tIn"></div><div class="tout"><div id="tOut"></div><div class="tx"><b>What this means</b><p id="tX"></p></div></div></div>
+      </div>
+    </section>
+
+    <section id="learn">
+      <div class="sh"><h2>Academy</h2><span class="ln"></span><span class="kick">New to the trenches?</span></div>
+      <p class="lead">Eight short lessons, two or three minutes each, with a quick quiz. Everything you need to know before you buy your first coin.</p>
+      <div class="lprog"><span id="lProg"></span><div><i id="lBar"></i></div></div>
+      <div class="lgrid" id="lgrid"></div>
+      <div class="warnbox"><b>Golden rule:</b> nobody real will DM you first or ask for your recovery phrase. Never connect your wallet to a site from a random link. Use the Link check tool if you're not sure.</div>
+    </section>
+
+    <section id="words">
+      <div class="sh"><h2>Glossary</h2><span class="ln"></span><span class="kick">Speak trench</span></div>
+      <div class="field" style="max-width:420px;margin-bottom:14px"><input type="text" id="gq" placeholder="Search a word, like jeet, CTO or bundle" autocomplete="off"></div>
+      <div class="glist" id="gList"></div>
+    </section>
+
+    <section id="dir">
+      <div class="sh"><h2>Starter pack</h2><span class="ln"></span><span class="kick">The trench essentials</span></div>
+      <p class="lead">Everything you actually need, nothing you don't. Tap ☆ to save your favourites.</p>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
     <section id="studio">
-      <div class="sh"><h2>Quick actions</h2><span class="ln"></span><span class="kick">The studio</span></div>
+      <div class="sh"><h2>Meme studio</h2><span class="ln"></span><span class="kick">For when you're in</span></div>
       <div class="qa" id="tabs"></div>
       <div class="studio">
         <div class="stage" id="stage"><canvas id="out" width="1000" height="1000"></canvas><div class="drop" id="dropMsg"><div><b>Drop an image</b>or paste one, or load a coin above</div></div></div>
@@ -399,37 +497,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
       </div>
     </section>
 
-    <section id="moon">
-      <div class="sh"><h2>Moon maths</h2><span class="ln"></span><span class="kick">What if it runs?</span></div>
-      <div class="panel moon">
-        <div class="field"><label>You put in ($)</label><input type="text" id="mnIn" value="100" inputmode="decimal"></div>
-        <div class="field"><label>Entry market cap ($)</label><input type="text" id="mnEntry" value="20000" inputmode="decimal"></div>
-        <div class="field"><label>Target market cap ($)</label><input type="text" id="mnTgt" value="1000000" inputmode="decimal"></div>
-        <div class="res"><span>Your bag would be</span><b id="mnOut">$5,000</b><small id="mnX">50x</small></div>
-        <div class="qk"><span class="note" style="align-self:center">Target:</span><button class="bbtn sm" data-mc="100000">100K</button><button class="bbtn sm" data-mc="1000000">1M</button><button class="bbtn sm" data-mc="10000000">10M</button><button class="bbtn sm" data-mc="100000000">100M</button><button class="bbtn sm" data-mc="1000000000">1B</button><span class="note" style="align-self:center;margin-left:auto">Load a coin and its MC fills in. Not financial advice, just maths.</span></div>
-      </div>
-    </section>
-
-    <section id="dir">
-      <div class="sh"><h2>Starter pack</h2><span class="ln"></span><span class="kick">The trench essentials</span></div>
-      <p class="lead">Everything you actually need, nothing you don't. Tap ☆ to save your favourites.</p>
-      <div class="chips" id="chips"></div>
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <section id="new">
-      <div class="sh"><h2>New here?</h2><span class="ln"></span><span class="kick">Five steps in</span></div>
-      <div class="steps">
-        <div class="step"><b>1</b><h4>Get a wallet</h4><p>Download Phantom or Solflare. Write your recovery phrase on paper and never share it.</p></div>
-        <div class="step"><b>2</b><h4>Get some SOL</h4><p>Buy SOL on an exchange or in your wallet app, then send it to your wallet address.</p></div>
-        <div class="step"><b>3</b><h4>Find a coin</h4><p>Browse pump.fun or DEX Screener, or tap a trending coin at the top of this page.</p></div>
-        <div class="step"><b>4</b><h4>Check it first</h4><p>Paste the CA above. Look at RugCheck, holders on Bubblemaps, liquidity and age before you buy.</p></div>
-        <div class="step"><b>5</b><h4>Go small</h4><p>Only use what you can afford to lose, and take profits along the way. Most coins go to zero.</p></div>
-      </div>
-      <div class="warnbox"><b>Stay safe:</b> no real project will ever DM you first or ask for your recovery phrase. Never connect your wallet to a site from a random link.</div>
-    </section>
   </div>
-  <footer><div class="wrap"><div><b style="color:var(--tx)">DegenKit</b> · the meme studio for the trenches. Not financial advice. Not affiliated with any site listed here.</div><div class="mono">Coin data: DEX Screener · GeckoTerminal</div></div></footer>
+  <footer><div class="wrap"><div><b style="color:var(--tx)">DegenKit</b> · the trench toolkit. Check it, learn it, then meme it. Not financial advice. Not affiliated with any site listed here.</div><div class="mono">Data: RugCheck · DEX Screener · GeckoTerminal · CoinGecko</div></div></footer>
 </main>
 </div>
 <div id="spot"></div>
@@ -442,9 +511,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
   <canvas id="licCv" width="1200" height="750"></canvas>
   <div class="acts"><button class="bbtn acc" id="licDl">Download licence</button><button class="bbtn ink" id="licPost">Post on X</button></div>
 </div></div>
+<div class="modal" id="lesModal"><div class="box"><div style="display:flex;justify-content:flex-end"><button class="bbtn sm" id="lesClose">Close</button></div><div id="lesBody"></div></div></div>
 <div id="toast"></div>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="data.js"></script>
+<script src="learn.js?v=1"></script>
 <script>
 const C = window.DK_CONFIG || {}, $ = (i) => document.getElementById(i);
 const SOL_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -477,7 +548,7 @@ async function loadCoin(ca) {
     try { const g = await getJSON("https://api.geckoterminal.com/api/v2/networks/solana/tokens/" + ca); const a = g.data?.attributes || {}; c.name ||= a.name; c.symbol ||= a.symbol; c.img ||= a.image_url && !/missing/.test(a.image_url) ? a.image_url : ""; } catch (e) {}
   }
   if (!c.name) { c.name = "Unknown coin"; c.symbol = "???"; }
-  coin = c; renderCoin(); prefillTicker(); mission("coin"); loadRug(c.ca); if (c.mc) { $("mnEntry").value = Math.round(c.mc); moon(); }
+  coin = c; renderCoin(); prefillTicker(); mission("coin"); loadRug(c.ca); kitPrefill(c);
   if (c.img) await useLogo(true);
   $("coin").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -530,7 +601,7 @@ const ICO = (id, col) => `<span class="ico" style="background:${col}"><svg><use 
 let tool = "meme", img = null, seed = 1;
 const out = $("out"), g = out.getContext("2d");
 $("tabs").innerHTML = TOOLS.map(([k, n]) => `<button class="tab" data-k="${k}">${ICO(k, TCOL[k])}${n}</button>`).join("");
-$("navTools").innerHTML = TOOLS.map(([k, n]) => `<a href="#studio" data-tool="${k}">${ICO(k, TCOL[k])}${n}</a>`).join("");
+$("navTools").innerHTML = `<a href="#studio" data-tool="meme">${ICO("meme", TCOL.meme)}Meme studio</a>`;
 document.querySelectorAll("[data-tool]").forEach((a) => a.addEventListener("click", () => { setTool(a.dataset.tool); closeMenu(); }));
 function setTool(k) { tool = k; document.querySelectorAll("[data-tool]").forEach((a) => a.classList.toggle("on", a.dataset.tool === k)); document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.k === k)); document.querySelectorAll(".opts").forEach((o) => o.classList.toggle("on", o.dataset.t === k)); render(); }
 document.querySelectorAll(".tab").forEach((t) => t.onclick = () => setTool(t.dataset.k));
@@ -704,26 +775,6 @@ $("pasteBtn").onclick = async () => {
   try { if (navigator.clipboard.read) { const items = await navigator.clipboard.read(); for (const it of items) { const t = it.types.find((x) => x.startsWith("image/")); if (t) { const b = await it.getType(t); setImageFromFile(new File([b], "paste", { type: t })); $("studio").scrollIntoView({ behavior: "smooth" }); return; } } } } catch (e) {}
   try { const tx = (await navigator.clipboard.readText()).trim(); if (SOL_RE.test(tx)) return loadCoin(tx); toast("Nothing to paste. Copy a CA or an image first."); } catch (e) { toast("Press ⌘V / Ctrl+V to paste"); }
 };
-// --- rug check (RugCheck public API)
-async function loadRug(ca) {
-  const el = $("rug"); el.classList.remove("on"); el.innerHTML = "";
-  try {
-    const r = await getJSON("https://api.rugcheck.xyz/v1/tokens/" + ca + "/report/summary");
-    if (coin?.ca !== ca) return;
-    const sc = r.score_normalised ?? r.score; const cls = sc <= 20 ? "good" : sc <= 50 ? "mid" : "bad";
-    const label = cls === "good" ? "Low risk" : cls === "mid" ? "Some risk" : "High risk";
-    const risks = (r.risks || []).slice(0, 6);
-    el.innerHTML = `<div class="rh">RugCheck <span class="sc ${cls}">${label} · ${sc}</span>${r.lpLockedPct != null ? `<span class="flag">LP locked ${Math.round(r.lpLockedPct)}%</span>` : ""}<a class="bbtn sm" style="margin-left:auto" href="https://rugcheck.xyz/tokens/${ca}" target="_blank" rel="noopener">Full report</a></div>` +
-      (risks.length ? `<ul>${risks.map((k) => `<li><b style="color:var(--tx)">${esc(k.name)}</b>${k.description ? " · " + esc(k.description) : ""}</li>`).join("")}</ul>` : `<div class="note" style="margin-top:6px">No risks flagged. Still check the holders on Bubblemaps.</div>`);
-    el.classList.add("on");
-  } catch (e) {}
-}
-// --- moon maths
-const num = (v) => +String(v).replace(/[^0-9.]/g, "") || 0;
-function moon() { const a = num($("mnIn").value), e = num($("mnEntry").value), t = num($("mnTgt").value); const x = e ? t / e : 0; $("mnOut").textContent = "$" + Math.round(a * x).toLocaleString(); $("mnX").textContent = (x >= 10 ? Math.round(x) : x.toFixed(2)) + "x"; }
-["mnIn", "mnEntry", "mnTgt"].forEach((i) => $(i).addEventListener("input", () => { moon(); mission("moon"); }));
-document.querySelectorAll("[data-mc]").forEach((b) => b.onclick = () => { $("mnTgt").value = b.dataset.mc; moon(); mission("moon"); });
-moon();
 // --- shill pack: PFP, coin card, X banner and a meme in one ZIP
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function crc32(u) { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
@@ -758,13 +809,13 @@ async function shillPack() {
 }
 // --- missions + guided tour
 const MISSIONS = [
-  ["coin", "#dropCard", "Load a coin", "Paste any Solana CA here and tap Load coin. No CA to hand? Tap a coin in Trending."],
-  ["chart", "#coin", "Check it first", "This is the coin panel: market cap, liquidity, risk flags and the RugCheck score. Tap Chart to open the live chart."],
-  ["meme", "#studio", "Make a meme", "Pick Meme maker. The coin's logo is already loaded, so just change the text."],
-  ["pfp", "#tabs", "Make a PFP", "Tap PFP maker. Add laser eyes, a hat or shades, and your ticker badge."],
-  ["save", "#dl", "Save it", "Tap Download, Copy image or Share. That's your meme ready to post."],
-  ["star", "#dir", "Save an essential", "Tap the ☆ on any tool in the Starter pack to save it to your favourites."],
-  ["moon", "#moon", "Do the moon maths", "Change a number or tap a target to see what your bag would be worth."],
+  ["coin", "#dropCard", "Check a coin", "Paste any Solana CA here and tap Check coin. No CA to hand? Tap a coin in Trending."],
+  ["chart", "#coin", "Read the Safety Check", "Every check says what it means in plain English. Then tap Chart to open the live chart."],
+  ["tool", "#tools", "Use a tool", "Pick any tool, like Position size or Take-profit plan, and change a number."],
+  ["lesson", "#learn", "Pass a lesson", "Open any lesson in the Academy and get the quiz right. Two minutes, tops."],
+  ["word", "#words", "Look up a word", "Not sure what a jeet or a CTO is? Type it in the glossary search."],
+  ["star", "#dir", "Save an essential", "Tap the ☆ on any site in the Starter pack to save it to your favourites."],
+  ["meme", "#studio", "Make a meme", "Pick Meme maker and change the text. The coin's logo is already loaded."],
 ];
 const done = new Set(store.get("dk_missions", []));
 let step = -1, licUnlocked = done.size >= MISSIONS.length;
@@ -799,7 +850,7 @@ function showStep(i) {
   $("tipDots").innerHTML = MISSIONS.map((m, k) => `<i class="${k === i ? "cur" : done.has(m[0]) ? "done" : ""}"></i>`).join("");
   $("tipBack").style.visibility = i ? "visible" : "hidden"; $("tipNext").textContent = i === MISSIONS.length - 1 ? "Finish" : "Next";
   const el = target(i); el && el.scrollIntoView({ behavior: "smooth", block: innerWidth < 760 || el.offsetHeight > innerHeight * .7 ? "start" : "center" });
-  if (MISSIONS[i][0] === "meme") setTool("meme");
+  if (MISSIONS[i][0] === "meme") setTool("meme"); if (MISSIONS[i][0] === "word") setTimeout(() => $("gq").focus({ preventScroll: true }), 600);
   setTimeout(place, 450); place();
 }
 function endTour() { step = -1; $("spot").style.display = "none"; $("tip").style.display = "none"; store.set("dk_tour_seen", 1); }
@@ -839,5 +890,6 @@ chips(); grid();
 document.fonts.load("900 40px Inter").then(() => document.fonts.load('400 20px "DM Mono"')).finally(() => setTool("meme"));
 const pre = new URLSearchParams(location.search).get("ca"); if (pre) loadCoin(pre);
 </script>
+<script src="kit.js?v=1"></script>
 </body>
 </html>
