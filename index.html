@@ -327,6 +327,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
 @media (max-width: 1180px) { .lgrid { grid-template-columns: repeat(2, 1fr); } .glist { grid-template-columns: repeat(2, 1fr); } .mkt span + span { display: none; } }
 @media (max-width: 760px) { .tbody { grid-template-columns: 1fr; } .glist { grid-template-columns: 1fr; } .mkt { display: none; } .statrow { grid-template-columns: repeat(2, 1fr); } .statrow div:nth-child(2) { border-right: 0; } .statrow div:nth-child(-n+2) { border-bottom: 2px solid var(--line); } .tgrid { grid-template-columns: 1fr 1fr; } .tcard span { display: none; } }
 @media (max-width: 420px) { .tin { grid-template-columns: 1fr; } .lgrid { grid-template-columns: 1fr; } .lcard { min-height: 0; } }
+.cabar { margin-top: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--p1); box-shadow: var(--sh2); }
+.cabar[hidden] { display: none; }
+.cabar > span { font: 700 12px "DM Mono"; letter-spacing: .1em; background: var(--ink); color: var(--acc); padding: 4px 8px; border-radius: 6px; }
+.cabar code { font: 400 13px "DM Mono"; word-break: break-all; flex: 1; min-width: 200px; }
 </style>
 </head>
 <body>
@@ -393,6 +397,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
           <div class="droprow"><label class="bbtn sm" style="cursor:pointer"><svg width="14" height="14"><use href="#i-plus"/></svg>Choose image<input type="file" id="file2" accept="image/*" hidden></label><button class="bbtn sm" type="button" id="pasteBtn"><svg width="14" height="14"><use href="#i-paste"/></svg>Paste <kbd>⌘</kbd><kbd>V</kbd></button><span class="safe"><i></i>NOTHING LEAVES THIS DEVICE</span></div>
         </div>
         <div class="statrow"><div><span>Built-in tools</span><b id="statTools">17</b></div><div><span>Lessons</span><b id="statLes">8</b></div><div><span>Trench words</span><b id="statWords">58</b></div><div><span>Essentials</span><b id="statEss">35</b></div></div>
+        <div class="cabar" id="caBar" hidden><span class="mono">CA</span><code id="caFull"></code><button class="bbtn sm acc" id="caCopy">Copy CA</button><button class="bbtn sm" id="caCheck">Check $DEGENKIT</button></div>
         <div class="trust"><span>🔒 No wallet connect, ever</span><span>⌂ Runs on your device</span><span>&lt;/&gt; Open source on GitHub</span><span>✓ No sign-up</span></div>
         <div id="coin" class="panel">
           <div class="coinhead"><img id="cImg" alt=""><div><h2 id="cName">—</h2><div class="mono" style="color:var(--mu);font-size:12px;word-break:break-all" id="cCa"></div></div>
@@ -526,6 +531,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 // --- own CA + X
 const OWN = (C.CA || "").trim();
 if (OWN) $("caPillTxt").textContent = OWN.slice(0, 4) + "…" + OWN.slice(-4);
+if (OWN) { $("caBar").hidden = false; $("caFull").textContent = OWN; $("caCopy").onclick = () => $("caPill").onclick(); $("caCheck").onclick = () => { $("caIn").value = OWN; loadCoin(OWN); }; }
 $("caPill").onclick = async () => { if (!OWN) return toast("CA drops soon"); try { await navigator.clipboard.writeText(OWN); toast("CA copied"); } catch (e) { toast(OWN); } };
 $("xLink").href = C.X_URL || "https://x.com";
 
