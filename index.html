@@ -197,6 +197,44 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; transition: .2s; z-index: 60; background: var(--acc); color: #0b0c0b; font-weight: 800; padding: 11px 18px; border-radius: 8px; border: 2px solid #0b0c0b; box-shadow: 3px 3px 0 #0b0c0b; pointer-events: none; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 .scrim { display: none; }
+.tsw { height: 28px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 6px; background: var(--p1); font: 800 12px Inter; text-transform: uppercase; cursor: pointer; }
+.tsw.on { background: var(--ink); color: #fff; }
+.dark .tsw.on { background: var(--acc); color: #0b0c0b; }
+.tt { display: flex; gap: 6px; }
+.trust { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.trust span { font: 400 11px "DM Mono"; letter-spacing: .06em; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px; background: var(--p1); }
+.rug { margin: 0 18px 14px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--p2); display: none; }
+.rug.on { display: block; }
+.rug .rh { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 800; }
+.rug .sc { font: 800 13px "DM Mono"; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 6px; }
+.rug .sc.good { background: #b9f5cf; color: #0b0c0b; } .rug .sc.mid { background: #ffe08a; color: #0b0c0b; } .rug .sc.bad { background: #ffb3b5; color: #0b0c0b; }
+.rug ul { margin: 8px 0 0; padding-left: 18px; color: var(--mu); font-size: 13px; }
+.moon { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr; gap: 14px; padding: 18px; align-items: end; }
+.moon .res { border: 2px solid var(--ink); border-radius: 10px; background: var(--acc); color: #0b0c0b; padding: 12px 14px; box-shadow: var(--sh2); }
+.moon .res span { font: 400 11px "DM Mono"; letter-spacing: .1em; text-transform: uppercase; }
+.moon .res b { display: block; font: 900 30px/1.1 Inter; }
+.moon .res small { font: 700 14px "DM Mono"; }
+.moon > * { min-width: 0; } .moon input { width: 100%; min-width: 0; box-sizing: border-box; }
+.moon .qk { display: flex; gap: 6px; flex-wrap: wrap; grid-column: 1 / -1; }
+#spot { position: fixed; z-index: 70; border: 3px solid var(--acc); border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,.55); pointer-events: none; transition: all .25s; display: none; }
+#tip { position: fixed; z-index: 71; width: min(340px, calc(100vw - 24px)); background: var(--p1); color: var(--tx); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); padding: 16px; display: none; }
+.dark #tip { border-color: #000; }
+#tip .st { font: 400 11px "DM Mono"; letter-spacing: .12em; color: var(--mu); text-transform: uppercase; display: flex; justify-content: space-between; }
+#tip h4 { margin: 6px 0 4px; font: 900 19px Inter; text-transform: uppercase; letter-spacing: -.01em; }
+#tip p { margin: 0 0 12px; color: var(--mu); font-size: 14px; }
+#tip .dots { display: flex; gap: 5px; margin-bottom: 12px; }
+#tip .dots i { flex: 1; height: 6px; border-radius: 3px; border: 1.5px solid var(--ink); background: var(--p2); }
+#tip .dots i.done { background: var(--acc); }
+#tip .dots i.cur { background: var(--ink); }
+#tip .tb { display: flex; gap: 8px; justify-content: space-between; }
+#missions { position: fixed; left: 270px; bottom: 18px; z-index: 50; }
+@media (max-width: 1000px) { #missions { left: 14px; } }
+.modal { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.55); display: none; place-items: center; padding: 16px; }
+.modal.on { display: grid; }
+.modal .box { width: min(760px, 100%); max-height: 94vh; overflow: auto; background: var(--p1); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 7px 7px 0 var(--ink); padding: 20px; }
+.modal h3 { margin: 0; font: 900 28px Inter; text-transform: uppercase; letter-spacing: -.02em; }
+.modal canvas { width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 10px; margin: 14px 0; }
+@media (max-width: 760px) { .moon { grid-template-columns: 1fr 1fr; } .moon .res { grid-column: 1 / -1; } }
 @media (max-width: 1180px) { .qa { grid-template-columns: repeat(3, 1fr); } .steps { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 1000px) {
   .app { grid-template-columns: 1fr; }
@@ -289,15 +327,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
           <div class="droprow"><label class="bbtn sm" style="cursor:pointer"><svg width="14" height="14"><use href="#i-plus"/></svg>Choose image<input type="file" id="file2" accept="image/*" hidden></label><button class="bbtn sm" type="button" id="pasteBtn"><svg width="14" height="14"><use href="#i-paste"/></svg>Paste <kbd>⌘</kbd><kbd>V</kbd></button><span class="safe"><i></i>NOTHING LEAVES THIS DEVICE</span></div>
         </div>
         <div class="statrow"><div><span>Tools</span><b>6</b></div><div><span>Essentials</span><b id="statEss">35</b></div><div><span>Uploads</span><b>0</b></div></div>
+        <div class="trust"><span>🔒 No wallet connect, ever</span><span>⌂ Runs on your device</span><span>&lt;/&gt; Open source on GitHub</span><span>✓ No sign-up</span></div>
         <div id="coin" class="panel">
           <div class="coinhead"><img id="cImg" alt=""><div><h2 id="cName">—</h2><div class="mono" style="color:var(--mu);font-size:12px;word-break:break-all" id="cCa"></div></div>
             <div class="stats"><div><span>MC</span><b id="sMc">—</b></div><div><span>Liq</span><b id="sLq">—</b></div><div><span>24h vol</span><b id="sVo">—</b></div><div><span>24h</span><b id="sCh">—</b></div><div><span>Age</span><b id="sAge">—</b></div></div></div>
           <div class="flags" id="flags"></div>
+          <div class="rug" id="rug"></div>
           <div class="links" id="links"></div>
           <div id="chartWrap"></div>
         </div>
       </div>
-      <div class="panel trend" id="trendBox"><h3>Trending on Solana <span id="trUpd">LIVE</span></h3><div id="trend"><div class="note">Loading…</div></div></div>
+      <div class="panel trend" id="trendBox"><h3><span class="tt"><button class="tsw on" data-feed="trend">Trending</button><button class="tsw" data-feed="new">New</button></span><span id="trUpd">LIVE</span></h3><div id="trend"><div class="note">Loading…</div></div></div>
     </div>
 
     <section id="studio">
@@ -359,6 +399,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
       </div>
     </section>
 
+    <section id="moon">
+      <div class="sh"><h2>Moon maths</h2><span class="ln"></span><span class="kick">What if it runs?</span></div>
+      <div class="panel moon">
+        <div class="field"><label>You put in ($)</label><input type="text" id="mnIn" value="100" inputmode="decimal"></div>
+        <div class="field"><label>Entry market cap ($)</label><input type="text" id="mnEntry" value="20000" inputmode="decimal"></div>
+        <div class="field"><label>Target market cap ($)</label><input type="text" id="mnTgt" value="1000000" inputmode="decimal"></div>
+        <div class="res"><span>Your bag would be</span><b id="mnOut">$5,000</b><small id="mnX">50x</small></div>
+        <div class="qk"><span class="note" style="align-self:center">Target:</span><button class="bbtn sm" data-mc="100000">100K</button><button class="bbtn sm" data-mc="1000000">1M</button><button class="bbtn sm" data-mc="10000000">10M</button><button class="bbtn sm" data-mc="100000000">100M</button><button class="bbtn sm" data-mc="1000000000">1B</button><span class="note" style="align-self:center;margin-left:auto">Load a coin and its MC fills in. Not financial advice, just maths.</span></div>
+      </div>
+    </section>
+
     <section id="dir">
       <div class="sh"><h2>Starter pack</h2><span class="ln"></span><span class="kick">The trench essentials</span></div>
       <p class="lead">Everything you actually need, nothing you don't. Tap ☆ to save your favourites.</p>
@@ -381,6 +432,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
   <footer><div class="wrap"><div><b style="color:var(--tx)">DegenKit</b> · the meme studio for the trenches. Not financial advice. Not affiliated with any site listed here.</div><div class="mono">Coin data: DEX Screener · GeckoTerminal</div></div></footer>
 </main>
 </div>
+<div id="spot"></div>
+<div id="tip"><div class="st"><span id="tipStep">Step 1 of 7</span><span id="tipDone"></span></div><h4 id="tipT"></h4><p id="tipX"></p><div class="dots" id="tipDots"></div><div class="tb"><button class="bbtn sm" id="tipSkip">Skip tour</button><div style="display:flex;gap:8px"><button class="bbtn sm" id="tipBack">Back</button><button class="bbtn sm acc" id="tipNext">Next</button></div></div></div>
+<button class="bbtn acc" id="missions" style="display:none">🎯 Missions <span id="msCount">0/7</span></button>
+<div class="modal" id="licModal"><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div><div class="note mono" style="letter-spacing:.12em">ALL 7 MISSIONS DONE</div><h3>Your Degen Licence 🪪</h3></div><button class="bbtn sm" id="licClose">Close</button></div>
+  <p class="note" style="font-size:14px">You're officially trench certified. You've also unlocked the <b>Certified</b> gold frame in the PFP maker.</p>
+  <div class="field"><label>Your name or X handle</label><input type="text" id="licName" placeholder="@yourhandle" maxlength="22"></div>
+  <canvas id="licCv" width="1200" height="750"></canvas>
+  <div class="acts"><button class="bbtn acc" id="licDl">Download licence</button><button class="bbtn ink" id="licPost">Post on X</button></div>
+</div></div>
 <div id="toast"></div>
 <script src="config.js"></script>
 <script src="data.js"></script>
@@ -416,7 +477,7 @@ async function loadCoin(ca) {
     try { const g = await getJSON("https://api.geckoterminal.com/api/v2/networks/solana/tokens/" + ca); const a = g.data?.attributes || {}; c.name ||= a.name; c.symbol ||= a.symbol; c.img ||= a.image_url && !/missing/.test(a.image_url) ? a.image_url : ""; } catch (e) {}
   }
   if (!c.name) { c.name = "Unknown coin"; c.symbol = "???"; }
-  coin = c; renderCoin(); prefillTicker();
+  coin = c; renderCoin(); prefillTicker(); mission("coin"); loadRug(c.ca); if (c.mc) { $("mnEntry").value = Math.round(c.mc); moon(); }
   if (c.img) await useLogo(true);
   $("coin").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -438,26 +499,29 @@ function renderCoin() {
   const L = [["Chart", "#chart"], ["RugCheck", "https://rugcheck.xyz/tokens/" + c.ca], ["Bubblemaps", "https://app.bubblemaps.io/sol/token/" + c.ca], ["DEX Screener", "https://dexscreener.com/solana/" + c.ca], ["pump.fun", "https://pump.fun/coin/" + c.ca], ["GMGN", "https://gmgn.ai/sol/token/" + c.ca], ["Solscan", "https://solscan.io/token/" + c.ca], ["X search", "https://x.com/search?q=" + c.ca + "&f=live"]];
   for (const s of c.socials) if (s.url) L.push([s.type === "twitter" ? "Coin's X" : s.type === "telegram" ? "Telegram" : s.type, s.url]);
   for (const s of c.sites.slice(0, 1)) if (s.url) L.push(["Website", s.url]);
-  $("links").innerHTML = L.map(([t, u]) => u === "#chart" ? `<button class="btn sm lime" id="chartBtn">${t}</button>` : `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("") + `<button class="btn sm" id="copyCoin">Copy CA</button>`;
+  $("links").innerHTML = L.map(([t, u]) => u === "#chart" ? `<button class="bbtn sm acc" id="chartBtn">${t}</button>` : `<a class="bbtn sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("") + `<button class="bbtn sm" id="copyCoin">Copy CA</button><button class="bbtn sm ink" id="packBtn">⬇ Shill pack (ZIP)</button>`;
   $("chartWrap").style.display = "none"; $("chartWrap").innerHTML = "";
   if ($("chartBtn")) $("chartBtn").onclick = () => { const w = $("chartWrap"); if (w.style.display === "block") { w.style.display = "none"; w.innerHTML = ""; return; }
-    if (!c.pair) return toast("No chart yet"); w.innerHTML = `<iframe title="chart" src="https://dexscreener.com/solana/${c.pair}?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15"></iframe>`; w.style.display = "block"; };
+    if (!c.pair) return toast("No chart yet"); mission("chart"); w.innerHTML = `<iframe title="chart" src="https://dexscreener.com/solana/${c.pair}?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15"></iframe>`; w.style.display = "block"; };
+  $("packBtn").onclick = shillPack;
   $("copyCoin").onclick = async () => { try { await navigator.clipboard.writeText(c.ca); toast("CA copied"); } catch (e) { toast(c.ca); } };
 }
 $("caForm").onsubmit = (e) => { e.preventDefault(); loadCoin($("caIn").value); };
 
 // --- trending
+let feed = "trend";
 async function loadTrending() {
   try {
-    const j = await getJSON("https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1&include=base_token");
+    const j = await getJSON("https://api.geckoterminal.com/api/v2/networks/solana/" + (feed === "new" ? "new_pools" : "trending_pools") + "?page=1&include=base_token");
     const toks = Object.fromEntries((j.included || []).map((t) => [t.id, t.attributes]));
-    const rows = j.data.slice(0, 9).map((p) => { const t = toks[p.relationships?.base_token?.data?.id] || {}; return { ca: t.address, sym: t.symbol || p.attributes.name.split(" / ")[0], img: t.image_url && !/missing/.test(t.image_url) ? t.image_url : "", mc: +(p.attributes.market_cap_usd || p.attributes.fdv_usd), ch: +p.attributes.price_change_percentage?.h24 }; }).filter((r) => r.ca);
-    $("trend").innerHTML = rows.map((r) => `<div class="trow" data-ca="${esc(r.ca)}">${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : `<div class="ph"></div>`}<div class="nm"><b>$${esc(r.sym)}</b><span>${fmt(r.mc)}</span></div><div class="ch ${r.ch >= 0 ? "up" : "dn"}">${r.ch >= 0 ? "+" : ""}${isNaN(r.ch) ? "—" : r.ch.toFixed(0) + "%"}</div></div>`).join("") || `<div class="note">Nothing trending right now.</div>`;
+    const rows = j.data.slice(0, 9).map((p) => { const t = toks[p.relationships?.base_token?.data?.id] || {}; return { age: p.attributes.pool_created_at ? (Date.now() - Date.parse(p.attributes.pool_created_at)) / 6e4 : null, ca: t.address, sym: t.symbol || p.attributes.name.split(" / ")[0], img: t.image_url && !/missing/.test(t.image_url) ? t.image_url : "", mc: +(p.attributes.market_cap_usd || p.attributes.fdv_usd), ch: +p.attributes.price_change_percentage?.h24 }; }).filter((r) => r.ca);
+    $("trend").innerHTML = rows.map((r) => `<div class="trow" data-ca="${esc(r.ca)}">${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : `<div class="ph"></div>`}<div class="nm"><b>$${esc(r.sym)}</b><span>${fmt(r.mc)}</span></div>${feed === "new" ? `<div class="ch">${r.age == null ? "—" : r.age < 60 ? Math.max(1, Math.round(r.age)) + "m" : Math.round(r.age / 60) + "h"}</div>` : `<div class="ch ${r.ch >= 0 ? "up" : "dn"}">${r.ch >= 0 ? "+" : ""}${isNaN(r.ch) ? "—" : r.ch.toFixed(0) + "%"}</div>`}</div>`).join("") || `<div class="note">Nothing trending right now.</div>`;
     $("trUpd").textContent = "live · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     document.querySelectorAll(".trow").forEach((r) => r.onclick = () => loadCoin(r.dataset.ca));
   } catch (e) { $("trend").innerHTML = `<div class="note">Couldn't load trending right now.</div>`; }
 }
-loadTrending(); setInterval(() => { if (!document.hidden) loadTrending(); }, 90000);
+document.querySelectorAll(".tsw").forEach((b) => b.onclick = () => { feed = b.dataset.feed; document.querySelectorAll(".tsw").forEach((x) => x.classList.toggle("on", x === b)); $("trend").innerHTML = `<div class="note">Loading…</div>`; loadTrending(); });
+loadTrending(); setInterval(() => { if (!document.hidden) loadTrending(); }, 60000);
 
 // --- studio
 const TOOLS = [["meme", "Meme maker"], ["pfp", "PFP maker"], ["fry", "Deep fryer"], ["glitch", "Glitch"], ["card", "Coin card"], ["banner", "X banner"]];
@@ -547,8 +611,8 @@ function pfp() {
     g.save(); g.fillStyle = "#d62828"; g.beginPath(); g.moveTo(cx - hw / 2, by); g.quadraticCurveTo(cx - hw * .2, by - hw * .9, cx + hw * .55, by - hw * .55); g.quadraticCurveTo(cx + hw * .2, by - hw * .4, cx + hw / 2, by); g.closePath(); g.fill();
     g.fillStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.moveTo(cx + hw * .05, by); g.quadraticCurveTo(cx + hw * .25, by - hw * .5, cx + hw * .55, by - hw * .55); g.quadraticCurveTo(cx + hw * .2, by - hw * .4, cx + hw / 2, by); g.fill();
     g.fillStyle = "#f5f5f5"; g.beginPath(); g.ellipse(cx, by, hw * .56, hw * .12, 0, 0, 6.28); g.fill(); g.beginPath(); g.arc(cx + hw * .57, by - hw * .55, hw * .1, 0, 6.28); g.fill(); g.restore(); }
-  const fr = $("pFrame").value; if (fr !== "none") { g.lineWidth = S * .045; g.strokeStyle = fr; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - S * .0225, 0, 6.28); g.stroke(); }
-  const b = $("pBadge").value.trim(); if (b) { const fs = fitFont(g, b, S * .6, S * .08); const tw = g.measureText(b).width, bw = tw + S * .08, bh = fs * 1.5, bx = S / 2 - bw / 2, by = S * .86 - bh / 2; g.fillStyle = fr !== "none" ? fr : "#b6ff3b"; g.beginPath(); g.roundRect(bx, by, bw, bh, bh / 2); g.fill(); g.fillStyle = "#0a0c0b"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(b, S / 2, by + bh / 2 + fs * .04); }
+  const fr = $("pFrame").value; if (fr === "cert") { const gr = g.createLinearGradient(0, 0, S, S); gr.addColorStop(0, "#fff3b0"); gr.addColorStop(.5, "#e9b54a"); gr.addColorStop(1, "#a8741a"); g.lineWidth = S * .06; g.strokeStyle = gr; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - S * .03, 0, 6.28); g.stroke(); g.save(); g.translate(S / 2, S / 2); g.font = `900 ${S * .04}px Inter`; g.fillStyle = "#0b0c0b"; g.textAlign = "center"; g.textBaseline = "middle"; const txt = "★ TRENCH CERTIFIED ★ DEGENKIT ★ "; const r = S / 2 - S * .03; [...txt].forEach((ch, i) => { g.save(); g.rotate(-Math.PI / 2 - .9 + i * (1.8 / txt.length)); g.translate(r, 0); g.rotate(Math.PI / 2); g.fillText(ch, 0, 0); g.restore(); }); g.restore(); } else if (fr !== "none") { g.lineWidth = S * .045; g.strokeStyle = fr; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - S * .0225, 0, 6.28); g.stroke(); }
+  const b = $("pBadge").value.trim(); if (b) { const fs = fitFont(g, b, S * .6, S * .08); const tw = g.measureText(b).width, bw = tw + S * .08, bh = fs * 1.5, bx = S / 2 - bw / 2, by = S * .86 - bh / 2; g.fillStyle = fr === "cert" ? "#e9b54a" : fr !== "none" ? fr : "#b6ff3b"; g.beginPath(); g.roundRect(bx, by, bw, bh, bh / 2); g.fill(); g.fillStyle = "#0a0c0b"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(b, S / 2, by + bh / 2 + fs * .04); }
 }
 async function fry(my) {
   const [w, h] = baseSize(1000); out.width = w; out.height = h; if (!img) return placeholder(w, h);
@@ -602,9 +666,9 @@ function banner() {
 // actions
 const fname = () => "degenkit-" + tool + (coin ? "-" + coin.symbol.toLowerCase() : "") + ".png";
 function blob() { return new Promise((r) => { try { out.toBlob((b) => r(b), "image/png"); } catch (e) { r(null); } }); }
-$("dl").onclick = async () => { const b = await blob(); if (!b) return toast("Couldn't save this image"); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname(); a.click(); toast("Saved"); };
-$("copyImg").onclick = async () => { try { const b = await blob(); await navigator.clipboard.write([new ClipboardItem({ "image/png": b })]); toast("Image copied. Paste it into your post."); } catch (e) { toast("Copy isn't supported here. Use Download."); } };
-$("share").onclick = async () => { const b = await blob(); const f = b && new File([b], fname(), { type: "image/png" }); if (f && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: postText() }); } catch (e) {} } else toast("Sharing isn't supported here. Use Download."); };
+$("dl").onclick = async () => { mission("save"); const b = await blob(); if (!b) return toast("Couldn't save this image"); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname(); a.click(); toast("Saved"); };
+$("copyImg").onclick = async () => { mission("save"); try { const b = await blob(); await navigator.clipboard.write([new ClipboardItem({ "image/png": b })]); toast("Image copied. Paste it into your post."); } catch (e) { toast("Copy isn't supported here. Use Download."); } };
+$("share").onclick = async () => { mission("save"); const b = await blob(); const f = b && new File([b], fname(), { type: "image/png" }); if (f && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: postText() }); } catch (e) {} } else toast("Sharing isn't supported here. Use Download."); };
 function postText() { const parts = []; if (coin) parts.push("$" + coin.symbol.toUpperCase()); parts.push("Made with " + (C.SITE || "degenkit.site") + " 🛠️"); if (C.TICKER) parts.push(C.TICKER); return parts.join("\n\n"); }
 $("post").onclick = () => window.open("https://x.com/intent/post?text=" + encodeURIComponent(postText()), "_blank", "noopener");
 
@@ -623,7 +687,7 @@ function grid() {
   const q = $("q").value.trim().toLowerCase(); const catName = Object.fromEntries(DK_CATS);
   const items = DK_DIR.filter((e) => (cat === "all" || (cat === "fav" ? favs.has(e.n) : e.c === cat)) && (!q || SOL_RE.test(q) || (e.n + " " + e.d + " " + catName[e.c] + " " + e.t.join(" ")).toLowerCase().includes(q)));
   $("grid").innerHTML = items.map((e) => `<a class="ent" href="${esc(e.u)}" target="_blank" rel="noopener"><div class="tp"><div class="av" style="background:${CCOL[e.c] || "#eee"}">${esc(e.n.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase())}</div><div><b>${esc(e.n)}</b><div class="cat">${esc(catName[e.c])}</div></div></div><p>${esc(e.d)}</p><div class="tg">${e.t.map((t) => `<span class="${t === "Must use" ? "must" : ""}">${esc(t)}</span>`).join("")}</div><button class="star ${favs.has(e.n) ? "on" : ""}" data-n="${esc(e.n)}" aria-label="Save">${favs.has(e.n) ? "★" : "☆"}</button></a>`).join("") || `<div class="empty">Nothing here yet.${cat === "fav" ? " Tap ☆ on anything to save it." : ""}</div>`;
-  document.querySelectorAll(".star").forEach((s) => s.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); const n = s.dataset.n; favs.has(n) ? favs.delete(n) : favs.add(n); store.set("dk_favs", [...favs]); chips(); grid(); });
+  document.querySelectorAll(".star").forEach((s) => s.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); const n = s.dataset.n; favs.has(n) ? favs.delete(n) : (favs.add(n), mission("star")); store.set("dk_favs", [...favs]); chips(); grid(); });
 }
 $("q").addEventListener("input", () => { const v = $("q").value.trim(); if (SOL_RE.test(v)) return; grid(); });
 $("q").addEventListener("keydown", (e) => { if (e.key !== "Enter") return; const v = $("q").value.trim(); if (SOL_RE.test(v)) { loadCoin(v); $("q").value = ""; grid(); window.scrollTo({ top: 0, behavior: "smooth" }); }
@@ -640,6 +704,137 @@ $("pasteBtn").onclick = async () => {
   try { if (navigator.clipboard.read) { const items = await navigator.clipboard.read(); for (const it of items) { const t = it.types.find((x) => x.startsWith("image/")); if (t) { const b = await it.getType(t); setImageFromFile(new File([b], "paste", { type: t })); $("studio").scrollIntoView({ behavior: "smooth" }); return; } } } } catch (e) {}
   try { const tx = (await navigator.clipboard.readText()).trim(); if (SOL_RE.test(tx)) return loadCoin(tx); toast("Nothing to paste. Copy a CA or an image first."); } catch (e) { toast("Press ⌘V / Ctrl+V to paste"); }
 };
+// --- rug check (RugCheck public API)
+async function loadRug(ca) {
+  const el = $("rug"); el.classList.remove("on"); el.innerHTML = "";
+  try {
+    const r = await getJSON("https://api.rugcheck.xyz/v1/tokens/" + ca + "/report/summary");
+    if (coin?.ca !== ca) return;
+    const sc = r.score_normalised ?? r.score; const cls = sc <= 20 ? "good" : sc <= 50 ? "mid" : "bad";
+    const label = cls === "good" ? "Low risk" : cls === "mid" ? "Some risk" : "High risk";
+    const risks = (r.risks || []).slice(0, 6);
+    el.innerHTML = `<div class="rh">RugCheck <span class="sc ${cls}">${label} · ${sc}</span>${r.lpLockedPct != null ? `<span class="flag">LP locked ${Math.round(r.lpLockedPct)}%</span>` : ""}<a class="bbtn sm" style="margin-left:auto" href="https://rugcheck.xyz/tokens/${ca}" target="_blank" rel="noopener">Full report</a></div>` +
+      (risks.length ? `<ul>${risks.map((k) => `<li><b style="color:var(--tx)">${esc(k.name)}</b>${k.description ? " · " + esc(k.description) : ""}</li>`).join("")}</ul>` : `<div class="note" style="margin-top:6px">No risks flagged. Still check the holders on Bubblemaps.</div>`);
+    el.classList.add("on");
+  } catch (e) {}
+}
+// --- moon maths
+const num = (v) => +String(v).replace(/[^0-9.]/g, "") || 0;
+function moon() { const a = num($("mnIn").value), e = num($("mnEntry").value), t = num($("mnTgt").value); const x = e ? t / e : 0; $("mnOut").textContent = "$" + Math.round(a * x).toLocaleString(); $("mnX").textContent = (x >= 10 ? Math.round(x) : x.toFixed(2)) + "x"; }
+["mnIn", "mnEntry", "mnTgt"].forEach((i) => $(i).addEventListener("input", () => { moon(); mission("moon"); }));
+document.querySelectorAll("[data-mc]").forEach((b) => b.onclick = () => { $("mnTgt").value = b.dataset.mc; moon(); mission("moon"); });
+moon();
+// --- shill pack: PFP, coin card, X banner and a meme in one ZIP
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u) { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), d = f.data, crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(12, 0x5b81, true); h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(h.buffer), name, d);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x5b81, true); c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), name); off += 30 + name.length + d.length;
+  }
+  const csize = central.reduce((a, p) => a + p.length, 0); const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: "application/zip" });
+}
+async function shillPack() {
+  if (!coin) return toast("Load a coin first");
+  if (!img) await useLogo(true);
+  if (!img) return toast("Couldn't load this coin's logo. Upload it in the studio, then try again.");
+  toast("Making your shill pack…");
+  const keep = { tool, top: $("mTop").value, bot: $("mBot").value, frame: $("pFrame").value, laser: $("pLaser").checked };
+  const t = "$" + coin.symbol.toUpperCase(), files = [];
+  const grab = async (name) => { const b = await blob(); files.push({ name, data: new Uint8Array(await b.arrayBuffer()) }); };
+  $("pFrame").value = "#b6ff3b"; $("pLaser").checked = false; tool = "pfp"; pfp(); await grab(coin.symbol.toLowerCase() + "-pfp.png");
+  $("pLaser").checked = true; pfp(); await grab(coin.symbol.toLowerCase() + "-pfp-laser.png");
+  tool = "card"; card(); await grab(coin.symbol.toLowerCase() + "-card.png");
+  tool = "banner"; banner(); await grab(coin.symbol.toLowerCase() + "-x-banner.png");
+  $("mTop").value = t; $("mBot").value = "WE'RE SO BACK"; tool = "meme"; meme(); await grab(coin.symbol.toLowerCase() + "-meme.png");
+  $("mTop").value = keep.top; $("mBot").value = keep.bot; $("pFrame").value = keep.frame; $("pLaser").checked = keep.laser; setTool(keep.tool);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(zip(files)); a.download = coin.symbol.toLowerCase() + "-shill-pack.zip"; a.click();
+  mission("save"); toast("Shill pack downloaded: " + files.length + " images");
+}
+// --- missions + guided tour
+const MISSIONS = [
+  ["coin", "#dropCard", "Load a coin", "Paste any Solana CA here and tap Load coin. No CA to hand? Tap a coin in Trending."],
+  ["chart", "#coin", "Check it first", "This is the coin panel: market cap, liquidity, risk flags and the RugCheck score. Tap Chart to open the live chart."],
+  ["meme", "#studio", "Make a meme", "Pick Meme maker. The coin's logo is already loaded, so just change the text."],
+  ["pfp", "#tabs", "Make a PFP", "Tap PFP maker. Add laser eyes, a hat or shades, and your ticker badge."],
+  ["save", "#dl", "Save it", "Tap Download, Copy image or Share. That's your meme ready to post."],
+  ["star", "#dir", "Save an essential", "Tap the ☆ on any tool in the Starter pack to save it to your favourites."],
+  ["moon", "#moon", "Do the moon maths", "Change a number or tap a target to see what your bag would be worth."],
+];
+const done = new Set(store.get("dk_missions", []));
+let step = -1, licUnlocked = done.size >= MISSIONS.length;
+function updMissions() {
+  $("msCount").textContent = done.size + "/" + MISSIONS.length; $("missions").style.display = "inline-flex";
+  $("missions").firstChild.textContent = licUnlocked ? "🪪 My licence " : "🎯 Missions ";
+  const opt = $("pFrame").querySelector('[value="cert"]'); if (licUnlocked && !opt) $("pFrame").insertAdjacentHTML("beforeend", '<option value="cert">★ Certified gold (unlocked)</option>');
+}
+function mission(id) {
+  if (done.has(id)) return; done.add(id); store.set("dk_missions", [...done]); updMissions();
+  const m = MISSIONS.find((x) => x[0] === id); toast("✓ Mission done: " + m[2] + " (" + done.size + "/" + MISSIONS.length + ")");
+  if (step >= 0 && MISSIONS[step][0] === id) setTimeout(() => showStep(nextOpen(step)), 900);
+  if (done.size >= MISSIONS.length && !licUnlocked) { licUnlocked = true; updMissions(); setTimeout(() => { endTour(); openLic(); }, 1100); }
+}
+function nextOpen(from) { for (let i = from + 1; i < MISSIONS.length; i++) if (!done.has(MISSIONS[i][0])) return i; for (let i = 0; i < MISSIONS.length; i++) if (!done.has(MISSIONS[i][0])) return i; return -1; }
+function target(i) { let sel = MISSIONS[i][1]; if (sel === "#coin" && !coin) sel = "#dropCard"; return document.querySelector(sel); }
+function place() {
+  if (step < 0) return; const el = target(step); if (!el) return; const r = el.getBoundingClientRect(), pad = 8;
+  const sp = $("spot"); const top = Math.max(4, r.top - pad), h = Math.min(innerHeight - 8, r.height + pad * 2);
+  Object.assign(sp.style, { display: "block", left: r.left - pad + "px", top: top + "px", width: r.width + pad * 2 + "px", height: h + "px" });
+  const tip = $("tip"); tip.style.display = "block";
+  if (innerWidth < 760) { Object.assign(tip.style, { left: "10px", right: "10px", top: "auto", bottom: "10px", width: "auto" }); return; }
+  tip.style.right = tip.style.bottom = "auto"; tip.style.width = ""; const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = Math.min(innerWidth - tw - 12, Math.max(12, r.left)), y = r.bottom + 14;
+  if (y + th > innerHeight - 12) y = r.top - th - 14; if (y < 12) y = Math.min(innerHeight - th - 12, Math.max(12, r.top + 12));
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function showStep(i) {
+  if (i < 0) return endTour(); step = i; const [, , t, x] = MISSIONS[i];
+  $("tipStep").textContent = "Step " + (i + 1) + " of " + MISSIONS.length; $("tipDone").textContent = done.size + " done";
+  $("tipT").textContent = t; $("tipX").textContent = x;
+  $("tipDots").innerHTML = MISSIONS.map((m, k) => `<i class="${k === i ? "cur" : done.has(m[0]) ? "done" : ""}"></i>`).join("");
+  $("tipBack").style.visibility = i ? "visible" : "hidden"; $("tipNext").textContent = i === MISSIONS.length - 1 ? "Finish" : "Next";
+  const el = target(i); el && el.scrollIntoView({ behavior: "smooth", block: innerWidth < 760 || el.offsetHeight > innerHeight * .7 ? "start" : "center" });
+  if (MISSIONS[i][0] === "meme") setTool("meme");
+  setTimeout(place, 450); place();
+}
+function endTour() { step = -1; $("spot").style.display = "none"; $("tip").style.display = "none"; store.set("dk_tour_seen", 1); }
+$("tipNext").onclick = () => step === MISSIONS.length - 1 ? endTour() : showStep(step + 1);
+$("tipBack").onclick = () => showStep(Math.max(0, step - 1));
+$("tipSkip").onclick = endTour;
+$("missions").onclick = () => licUnlocked ? openLic() : showStep(nextOpen(-1));
+addEventListener("resize", place); addEventListener("scroll", () => { if (step >= 0) requestAnimationFrame(place); }, { passive: true });
+updMissions();
+if (!store.get("dk_tour_seen", 0) && !licUnlocked) setTimeout(() => showStep(nextOpen(-1)), 1400);
+// --- Degen Licence
+function licNo() { let h = 0; const s = ($("licName").value || "anon") + "dk"; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % 99999).padStart(5, "0"); }
+async function drawLic() {
+  const cv = $("licCv"), x = cv.getContext("2d"), W = 1200, H = 750;
+  const gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "#d8ff8f"); gr.addColorStop(.5, "#b6ff3b"); gr.addColorStop(1, "#7fe0c0"); x.fillStyle = gr; x.beginPath(); x.roundRect(0, 0, W, H, 40); x.fill();
+  x.save(); x.globalAlpha = .08; x.fillStyle = "#000"; for (let i = -H; i < W; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + H, H); x.lineTo(i + H + 12, H); x.lineTo(i + 12, 0); x.fill(); } x.restore();
+  x.fillStyle = "#0b0c0b"; x.fillRect(0, 0, W, 120); x.fillStyle = "#b6ff3b"; x.font = "900 54px Inter"; x.textBaseline = "middle"; x.fillText("DEGENKIT", 50, 62);
+  x.fillStyle = "#fff"; x.font = '400 26px "DM Mono"'; x.textAlign = "right"; x.fillText("DEGEN LICENCE · CLASS: TRENCHES", W - 50, 62); x.textAlign = "left";
+  x.save(); x.beginPath(); x.roundRect(60, 170, 330, 400, 22); x.clip(); x.fillStyle = "#0b0c0b"; x.fillRect(60, 170, 330, 400); const ph = img || await loadImg("assets/icon-512.png"); cover(x, ph, 60, 170, 330, 400); x.restore();
+  x.lineWidth = 6; x.strokeStyle = "#0b0c0b"; x.beginPath(); x.roundRect(60, 170, 330, 400, 22); x.stroke();
+  const name = ($("licName").value.trim() || "@anon").slice(0, 22); x.fillStyle = "#0b0c0b";
+  const row = (l, v, y, big) => { x.font = '400 22px "DM Mono"'; x.globalAlpha = .65; x.fillText(l, 450, y); x.globalAlpha = 1; x.font = `900 ${big || 44}px Inter`; x.fillText(v, 450, y + 46); };
+  x.font = "900 70px Inter"; let fs = 70; while (x.measureText(name).width > 690 && fs > 30) { fs -= 2; x.font = `900 ${fs}px Inter`; } x.fillText(name, 450, 205);
+  row("LICENCE NO.", "#" + licNo(), 280); row("ISSUED", new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase(), 380); row("STATUS", "LOCKED IN", 480);
+  x.save(); x.translate(980, 470); x.rotate(-.22); x.strokeStyle = "#c1121f"; x.lineWidth = 8; x.beginPath(); x.roundRect(-170, -60, 340, 120, 14); x.stroke(); x.fillStyle = "#c1121f"; x.font = "900 46px Inter"; x.textAlign = "center"; x.fillText("TRENCH", 0, -12); x.font = "900 34px Inter"; x.fillText("CERTIFIED ✓", 0, 34); x.restore();
+  x.fillStyle = "#0b0c0b"; for (let i = 0, px = 450; px < 1140; i++) { const w = 2 + ((licNo().charCodeAt(i % 5) + i * 7) % 5) * 2; x.fillRect(px, 630, w, 70); px += w + 5; }
+  x.font = '400 20px "DM Mono"'; x.textAlign = "left"; x.fillText("degenkit.site", 60, 640); x.fillText("7/7 missions complete", 60, 672);
+}
+function openLic() { endTour(); $("licModal").classList.add("on"); drawLic(); }
+$("licName").addEventListener("input", drawLic);
+$("licClose").onclick = () => $("licModal").classList.remove("on");
+$("licDl").onclick = () => $("licCv").toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "degen-licence.png"; a.click(); toast("Licence saved"); });
+$("licPost").onclick = () => window.open("https://x.com/intent/post?text=" + encodeURIComponent("Just got my Degen Licence 🪪 Officially trench certified.\n\nGet yours at " + (C.SITE || "degenkit.site") + "\n\n" + (C.TICKER || "$DEGENKIT")), "_blank", "noopener");
+["mTop", "mBot", "mSize", "mStyle"].forEach((i) => $(i).addEventListener("input", () => img && mission("meme")));
+["pLaser", "pHat", "pShades", "pFrame", "pBadge"].forEach((i) => $(i).addEventListener("input", () => img && mission("pfp")));
 chips(); grid();
 document.fonts.load("900 40px Inter").then(() => document.fonts.load('400 20px "DM Mono"')).finally(() => setTool("meme"));
 const pre = new URLSearchParams(location.search).get("ca"); if (pre) loadCoin(pre);
